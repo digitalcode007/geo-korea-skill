@@ -24,52 +24,27 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-User-agent: Yeti
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
 Sitemap: https://example.com/sitemap.xml
 ```
+- `Yeti`·`Googlebot`·`OAI-SearchBot`·`PerplexityBot`·`Claude-SearchBot` 등 검색·인용 봇은 `User-agent: *` 묶음을 그대로 따르므로 따로 적지 않아도 된다.
 
 ### 템플릿 B: AI 검색 인용은 허용하되, 모델 학습 수집만 차단
 ```text
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /api/
 
-# 검색 및 실시간 출처 인용 허용
-User-agent: Yeti
-Allow: /
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-# 모델 학습 전용 크롤러 차단
+# 모델 학습 전용 크롤러 차단 (검색·인용 봇은 위 * 묶음을 따른다)
 User-agent: GPTBot
-Disallow: /
-
 User-agent: ClaudeBot
-Disallow: /
-
 User-agent: Google-Extended
 Disallow: /
 
 Sitemap: https://example.com/sitemap.xml
 ```
+
+> **주의 — 묶음(group) 규칙**: 크롤러는 자기 이름과 가장 구체적으로 맞는 묶음 **하나만** 따르고, 나머지 묶음은 무시한다(RFC 9309). 예를 들어 `User-agent: Yeti` / `Allow: /` 묶음을 따로 만들면 Yeti 는 `User-agent: *` 의 `Disallow: /admin/` 을 물려받지 않아 관리자 경로가 열린다. 특정 봇 묶음을 만들 때는 막아야 할 경로(`Disallow`)를 그 묶음에도 다시 적는다.
 
 ---
 
@@ -144,6 +119,9 @@ Sitemap: https://example.com/sitemap.xml
 ```
 
 ### (3) 자주 묻는 질문 (`FAQPage`)
+
+> 구글 FAQ 리치 결과는 2023년 8월부터 정부·보건 분야의 권위 있는 사이트에만 표시된다. 일반 사이트에서 이 스키마는 화면의 Q&A 구조를 기계가 읽기 쉽게 알려 주는 용도이며, Rich Results Test 는 구문 오류 확인용으로만 쓴다.
+
 ```html
 <script type="application/ld+json">
 {

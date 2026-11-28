@@ -50,7 +50,7 @@ description: 한국 검색 환경(네이버 AI 브리핑·구글 AI 오버뷰·C
 - **필수 참조**: `references/technical-korea.md`
 - **실행 절차**:
   1. 사용자의 정책을 먼저 확인한다: "AI 검색 노출(인용)을 원하나요, 아니면 AI 학습 수집은 막고 검색 인용만 허용할까요?"
-  2. 정책에 맞춰 `Yeti`(네이버), `Googlebot`, `OAI-SearchBot`(ChatGPT 검색), `GPTBot`(학습), `PerplexityBot`, `ClaudeBot` 규칙이 분리된 `robots.txt`를 생성한다.
+  2. 정책에 맞춰 `Yeti`(네이버), `Googlebot`, `OAI-SearchBot`(ChatGPT 검색), `GPTBot`(학습), `PerplexityBot`, `ClaudeBot` 규칙이 분리된 `robots.txt`를 생성한다. 크롤러는 자기에게 맞는 묶음 하나만 따르므로, 특정 봇 묶음을 따로 만들면 `User-agent: *` 의 `Disallow`(관리자·API 경로 등)를 그 묶음에도 다시 적는다. 허용만 할 봇은 따로 적지 않고 `*` 묶음을 따르게 둔다.
   3. 사이트의 핵심 페이지와 서비스 설명을 AI가 빠르게 파악할 수 있도록 표준 `llms.txt` 초안을 작성한다.
 
 ### 모드 4: 한국어 JSON-LD 구조화 데이터 생성 (`geo-schema`)
@@ -59,7 +59,7 @@ description: 한국 검색 환경(네이버 AI 브리핑·구글 AI 오버뷰·C
 - **실행 절차**:
   1. 페이지 성격에 맞는 Schema.org 타입(`Organization`, `WebSite`, `Article`/`BlogPosting`, `FAQPage`, `Product`, `LocalBusiness`)을 선택한다.
   2. 페이지에 **실제로 보이는 텍스트와 100% 일치하는 값**만 JSON-LD에 넣는다 (보이지 않는 내용이나 가짜 리뷰 별점은 절대 넣지 않는다).
-  3. 복사해 `<head>`에 바로 붙여 넣을 수 있는 `<script type="application/ld+json">` 코드와 검증 방법(Google Rich Results Test, 네이버 서치어드바이저)을 안내한다.
+  3. 복사해 `<head>`에 바로 붙여 넣을 수 있는 `<script type="application/ld+json">` 코드와 검증 방법(Google Rich Results Test, 네이버 서치어드바이저)을 안내한다. `FAQPage` 는 구문 검증용으로만 안내한다 — 구글 FAQ 리치 결과는 2023년 8월부터 정부·보건 분야의 권위 있는 사이트에만 표시되므로, 일반 사이트에서 리치 결과가 나온다고 약속하지 않는다.
 
 ---
 
