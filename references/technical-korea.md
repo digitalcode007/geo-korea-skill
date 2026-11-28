@@ -16,6 +16,12 @@
 | `GPTBot` | OpenAI | AI 모델 학습용 데이터 수집 | 선택 (학습 거부 시 Disallow) |
 | `ClaudeBot` | Anthropic | AI 모델 학습용 데이터 수집 | 선택 (학습 거부 시 Disallow) |
 | `Google-Extended` | 구글 | Gemini 모델 학습 제어 토큰 | 선택 (학습 거부 시 Disallow) |
+| `ChatGPT-User` | OpenAI | ChatGPT 사용자가 물을 때 그 페이지를 가져옴 | robots.txt 가 적용되지 않을 수 있음 |
+| `Perplexity-User` | Perplexity | Perplexity 사용자 질문 때 페이지를 가져옴 | robots.txt 를 대체로 따르지 않음 |
+| `Claude-User` | Anthropic | Claude 사용자 질문 때 페이지를 가져옴 | robots.txt 를 따름 |
+
+- `*-User` 봇은 자동 수집이 아니라 **사람이 시켜서 오는 요청**이라, 운영사에 따라 robots.txt 로 완전히 막을 수 없다. 꼭 숨길 경로는 robots.txt 가 아니라 로그인·서버 차단으로 막는다.
+- 위 표의 `*-User` 동작은 각 사 공식 문서(OpenAI·Perplexity·Anthropic 크롤러 안내) 기준이며, 확인한 날은 2026-11-28 이다. 바뀔 수 있으니 적용 전에 다시 확인한다.
 
 ### 템플릿 A: 검색·AI 인용 전면 허용 (일반 블로그·비즈니스 사이트 권장)
 ```text

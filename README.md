@@ -117,6 +117,8 @@ geo-korea-skill/
 - [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) (MIT) — Google AI Optimization 정렬 기준 참고
 - Google Search Central & 네이버 서치어드바이저 공식 공개 가이드라인
 
+참고한 MIT 프로젝트의 저작권 표기는 [`NOTICE`](NOTICE)에 모아 두었습니다.
+
 ---
 
 ## 기여하기 (Contributing)
