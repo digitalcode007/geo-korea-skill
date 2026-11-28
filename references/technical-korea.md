@@ -1,0 +1,181 @@
+# 한국 환경 기술 GEO 레퍼런스 (`robots.txt` · `llms.txt` · JSON-LD)
+
+네이버 서치어드바이저, Google Search Central, OpenAI/Anthropic/Perplexity 공식 크롤러 문서를 기준으로 정리한 기술 템플릿이다.
+
+---
+
+## 1. 주요 검색·AI 크롤러 User-Agent 정리
+
+| 크롤러 (User-Agent) | 운영사 | 역할 | 권장 정책 (검색 노출 희망 시) |
+|---|---|---|---|
+| `Yeti` | 네이버 | 네이버 웹문서·AI 검색 수집 | **Allow (필수)** |
+| `Googlebot` | 구글 | 구글 검색·AI 오버뷰 색인 | **Allow (필수)** |
+| `OAI-SearchBot` | OpenAI | ChatGPT 실시간 웹 검색·출처 인용 | **Allow (권장)** |
+| `PerplexityBot` | Perplexity | Perplexity 검색·인용 | **Allow (권장)** |
+| `Claude-SearchBot` | Anthropic | Claude 웹 검색·인용 | **Allow (권장)** |
+| `GPTBot` | OpenAI | AI 모델 학습용 데이터 수집 | 선택 (학습 거부 시 Disallow) |
+| `ClaudeBot` | Anthropic | AI 모델 학습용 데이터 수집 | 선택 (학습 거부 시 Disallow) |
+| `Google-Extended` | 구글 | Gemini 모델 학습 제어 토큰 | 선택 (학습 거부 시 Disallow) |
+
+### 템플릿 A: 검색·AI 인용 전면 허용 (일반 블로그·비즈니스 사이트 권장)
+```text
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Yeti
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+### 템플릿 B: AI 검색 인용은 허용하되, 모델 학습 수집만 차단
+```text
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+# 검색 및 실시간 출처 인용 허용
+User-agent: Yeti
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+# 모델 학습 전용 크롤러 차단
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+Sitemap: https://example.com/sitemap.xml
+```
+
+---
+
+## 2. `llms.txt` 표준 템플릿
+
+사이트 루트(`/llms.txt`)에 배치해 AI 에이전트가 사이트의 핵심 구조와 대표 문서를 빠르게 파악하도록 돕는다. (검색 순위 보장 파일은 아니며, 에이전트 탐색 편의용 표준 제안이다.)
+
+```markdown
+# 사이트/브랜드명
+
+> 한 문장으로 이 사이트가 무엇을 하는 곳인지, 누구를 위한 서비스인지 명확히 적습니다.
+
+## 핵심 페이지
+- [서비스 소개](https://example.com/about): 주요 기능과 대상 고객 요약
+- [가격 안내](https://example.com/pricing): 플랜별 제공 범위와 요금
+- [자주 묻는 질문](https://example.com/faq): 도입·이용 관련 핵심 Q&A
+
+## 대표 가이드 / 콘텐츠
+- [가이드 제목 1](https://example.com/blog/guide-1): 핵심 요약 한 줄
+- [가이드 제목 2](https://example.com/blog/guide-2): 핵심 요약 한 줄
+
+## 공식 채널 및 문의
+- 문의: contact@example.com
+- GitHub: https://github.com/example
+```
+
+---
+
+## 3. 한국어 JSON-LD 구조화 데이터 템플릿
+
+> **주의**: JSON-LD에 넣는 모든 값은 실제 웹페이지 화면에 보이는 내용과 일치해야 한다.
+
+### (1) 홈/브랜드 (`Organization` + `WebSite`)
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "브랜드명",
+  "url": "https://example.com",
+  "logo": "https://example.com/logo.png",
+  "description": "브랜드 핵심 설명 한 문장",
+  "sameAs": [
+    "https://blog.naver.com/example",
+    "https://github.com/example"
+  ]
+}
+</script>
+```
+
+### (2) 블로그/가이드 글 (`Article`)
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "글 제목 (화면 H1과 동일)",
+  "description": "글 핵심 요약 1~2문장",
+  "author": {
+    "@type": "Person",
+    "name": "작성자명"
+  },
+  "datePublished": "2026-11-28",
+  "dateModified": "2026-11-28",
+  "inLanguage": "ko-KR",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://example.com/blog/post-slug"
+  }
+}
+</script>
+```
+
+### (3) 자주 묻는 질문 (`FAQPage`)
+```html
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "질문 1을 그대로 적습니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "질문 1에 대한 명확한 답변을 적습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "질문 2를 그대로 적습니다.",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "질문 2에 대한 명확한 답변을 적습니다."
+      }
+    }
+  ]
+}
+</script>
+```
+
+---
+
+## 4. 배포 후 필수 검증 체크리스트
+
+1. **초기 HTML 확인**: `curl -s https://example.com | head -n 100` 했을 때 핵심 제목과 본문이 HTML에 그대로 들어있는지 확인 (CSR 전용 빈 `<div>` 주의)
+2. **메타·OG 확인**: `<title>`, `meta[name="description"]`, `og:title`, `og:description`, `og:image`, `canonical` 중복/누락 확인
+3. **네이버 서치어드바이저**: 사이트 소유 확인 → `sitemap.xml` / RSS 제출 → 웹페이지 최적화 진단 확인
+4. **구글 리치 결과 테스트**: JSON-LD 구문 오류 및 경고 0건 확인
