@@ -114,6 +114,22 @@ geo-korea-skill/
 
 ---
 
+## 업데이트 내역
+
+이미 설치했다면 스킬 폴더에서 `git pull` 한 번으로 최신 판을 받을 수 있습니다.
+
+### 2026-11-29
+- 점수가 낮을 때 원인을 먼저 판정합니다: **① 수집 문제**(크롤러가 못 읽음) / **② 근거 부족**(읽었지만 인용할 근거가 적음)
+- 확인하지 못한 항목은 0점이 아니라 분모에서 빼고, 사이트 공통 항목과 페이지별 항목을 나눠 채점합니다
+- 로딩 성능은 PageSpeed Insights·Lighthouse 결과로만 채점하고, 감점 항목마다 공식 보완 문서 링크를 붙입니다 ([`fix-links.md`](references/fix-links.md), [`report-example.md`](references/report-example.md) 추가)
+
+### 2026-11-28
+- 최초 공개
+- `robots.txt` 템플릿의 봇 묶음 규칙을 바로잡고, FAQ 리치 결과 설명을 현재 구글 기준으로 고쳤습니다
+- 사용자 요청용 봇(`ChatGPT-User`, `Claude-User`, `Perplexity-User`)을 추가하고, 근거 없는 수치를 정리했으며, 참고 프로젝트 저작권 표기([`NOTICE`](NOTICE))를 추가했습니다
+
+---
+
 ## 참고 및 출처 (Open Source & Public References)
 
 본 스킬은 아래 공개 오픈소스(MIT) 프로젝트들의 평가 프레임워크와 공식 가이드라인을 참고하여 한국 환경에 맞게 재구성했습니다.
